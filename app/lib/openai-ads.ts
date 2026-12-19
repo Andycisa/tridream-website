@@ -24,7 +24,7 @@ export function trackPageView(pathname: string) {
   if (lastTrackedPath === pathname) return;
 
   lastTrackedPath = pathname;
-  window.oaiq("measure", "page_viewed", {
+  window.oaiq("measure", "contents_viewed", {
     type: "contents",
     contents: [
       {
@@ -40,7 +40,10 @@ export function trackAppointmentScheduled() {
   if (readAdsConsent() !== "granted") return;
   if (typeof window.oaiq !== "function") return;
 
-  window.oaiq("measure", "appointment_scheduled", {
-    type: "customer_action",
-  });
+  window.oaiq(
+    "measure",
+    "custom",
+    { type: "custom" },
+    { custom_event_name: "coachingcall" },
+  );
 }
