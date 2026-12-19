@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdsConsentSettingsButton } from "./AdsConsentSettingsButton";
 
 export function SiteFooter() {
   return (
@@ -42,6 +43,7 @@ export function SiteFooter() {
             >
               Privacy Policy
             </Link>
+            <AdsConsentSettingsButton />
           </nav>
           <p>© 2026 TriDream Coaching. All rights reserved.</p>
         </div>

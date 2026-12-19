@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { AdsConsentBanner } from "./components/AdsConsentBanner";
 import { JsonLd } from "./components/JsonLd";
+import { OpenAIAdsPixel } from "./components/OpenAIAdsPixel";
 import { createSiteStructuredData } from "./lib/structured-data";
 import {
   SITE_URL,
@@ -35,6 +37,8 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} scroll-smooth`}>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <JsonLd data={createSiteStructuredData()} />
+        <OpenAIAdsPixel />
+        <AdsConsentBanner />
         {children}
       </body>
     </html>

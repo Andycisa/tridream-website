@@ -5,8 +5,12 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react";
+import { KONA_PATH, trackAppointmentScheduled } from "../lib/openai-ads";
+
+const BOOKING_MESSAGE_ORIGIN = "https://tridot.com";
 
 type BookingContextValue = {
   openBooking: (url: string) => void;
@@ -29,11 +33,16 @@ export function useBooking() {
 
 function BookingModal({
   url,
+  initiatedFromKona,
   onClose,
 }: {
   url: string;
+  initiatedFromKona: boolean;
   onClose: () => void;
 }) {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const conversionSentRef = useRef(false);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -41,14 +50,26 @@ function BookingModal({
       }
     };
 
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== BOOKING_MESSAGE_ORIGIN) return;
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      if (!event.data || event.data.meetingBookSucceeded !== true) return;
+      if (conversionSentRef.current) return;
+
+      conversionSentRef.current = true;
+      if (initiatedFromKona) trackAppointmentScheduled();
+    };
+
     document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("message", handleMessage);
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("message", handleMessage);
       document.body.style.overflow = "";
     };
-  }, [onClose]);
+  }, [initiatedFromKona, onClose]);
 
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true">
@@ -71,6 +92,7 @@ function BookingModal({
             </button>
           </div>
           <iframe
+            ref={iframeRef}
             src={url}
             title="Schedule a call with Andreas"
             className="min-h-0 flex-1 w-full border-0"
@@ -94,20 +116,27 @@ function BookingModal({
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [bookingUrl, setBookingUrl] = useState<string | null>(null);
+  const [initiatedFromKona, setInitiatedFromKona] = useState(false);
 
   const openBooking = useCallback((url: string) => {
+    setInitiatedFromKona(window.location.pathname === KONA_PATH);
     setBookingUrl(url);
   }, []);
 
   const closeBooking = useCallback(() => {
     setBookingUrl(null);
+    setInitiatedFromKona(false);
   }, []);
 
   return (
     <BookingContext.Provider value={{ openBooking, closeBooking }}>
       {children}
       {bookingUrl ? (
-        <BookingModal url={bookingUrl} onClose={closeBooking} />
+        <BookingModal
+          url={bookingUrl}
+          initiatedFromKona={initiatedFromKona}
+          onClose={closeBooking}
+        />
       ) : null}
     </BookingContext.Provider>
   );

@@ -65,6 +65,10 @@ export default function PrivacyPage() {
                 Technical data required to deliver the website, such as IP
                 address, browser type and access time
               </li>
+              <li>
+                Advertising measurement data, if you consent to OpenAI
+                advertising measurement
+              </li>
             </ul>
           </LegalSection>
 
@@ -82,6 +86,43 @@ export default function PrivacyPage() {
               you are directed to the TriDot meeting scheduling service. The
               information you enter there is processed for the purpose of
               arranging the requested meeting.
+            </p>
+          </LegalSection>
+
+          <LegalSection title="OpenAI advertising measurement">
+            <p>
+              If you accept advertising measurement, this website loads the
+              OpenAI Ads measurement pixel. It records page visits and
+              successfully completed call bookings so that visits and bookings
+              can be attributed to ads in ChatGPT. A booking is recorded only
+              after the scheduling service confirms that the meeting was booked.
+              Opening the booking panel is not treated as a booking.
+            </p>
+            <p>
+              The pixel uses first-party cookies named __oppref and __obref.
+              __oppref stores an advertising click reference for up to 30 days.
+              __obref stores a browser reference for up to 365 days. Your consent
+              choice is stored in this browser&apos;s local storage.
+            </p>
+            <p>
+              Booking contact details, including name and email address, are not
+              sent to OpenAI. The measurement events contain the page path, the
+              page title, and confirmation that a call was booked.
+            </p>
+            <p>
+              The pixel is not loaded, and no advertising measurement events are
+              sent, unless you accept. You can decline, and you can change or
+              withdraw your choice later using Advertising settings in the
+              footer. Further information is available in the OpenAI Privacy
+              Policy:{" "}
+              <a
+                href="https://openai.com/policies/services-communications-privacy-policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground transition-colors hover:text-muted"
+              >
+                https://openai.com/policies/services-communications-privacy-policy/
+              </a>
             </p>
           </LegalSection>
 
@@ -151,8 +192,7 @@ export default function PrivacyPage() {
           <LegalSection title="Updates to this policy">
             <p>
               This privacy policy will be updated whenever additional services
-              are introduced, such as analytics, embedded Google Reviews or
-              cookies.
+              are introduced or the way personal data is handled changes.
             </p>
           </LegalSection>
         </div>
